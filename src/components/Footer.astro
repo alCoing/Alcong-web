@@ -1,0 +1,84 @@
+---
+import { footerLinks, site } from '@/config/site';
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand">{site.name}</p>
+      <p class="footer__note">{site.tagline}</p>
+    </div>
+    <nav aria-label="약관 및 안내">
+      <ul>
+        {footerLinks.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer__legal">
+    <p>
+      운영 {site.operator} · 문의{' '}
+      {site.contactEmail ? (
+        <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+      ) : (
+        site.contactEmailPlaceholder
+      )}
+    </p>
+    <p>
+      © {new Date().getFullYear()} {site.name}. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: var(--hairline) solid var(--line);
+    background: var(--surface-warm);
+    padding: var(--space-xxl) 0;
+    color: var(--ink-secondary);
+    font-size: 15px;
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xl);
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .footer__brand {
+    font-family: var(--font-hand);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+  }
+  .footer__note {
+    margin: 0;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .footer a {
+    color: var(--ink-secondary);
+  }
+  .footer a:hover {
+    color: var(--primary);
+  }
+  .footer__legal {
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: 1px dashed var(--line-dashed);
+    font-size: 14px;
+  }
+  .footer__legal p {
+    margin: 0;
+  }
+</style>

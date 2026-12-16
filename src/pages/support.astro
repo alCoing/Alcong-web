@@ -1,0 +1,147 @@
+---
+import { site } from '@/config/site';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const faqs = [
+  {
+    q: '상대와 어떻게 연결하나요?',
+    a: '한 사람이 초대 코드를 만들어 상대에게 알려 주고, 상대가 앱에서 코드를 입력하면 연결돼요.',
+  },
+  {
+    q: '푸시 알림이 오지 않아요.',
+    a: '기기의 설정 앱에서 알콩의 알림이 켜져 있는지 확인해 주세요. 앱의 설정에서도 알림 종류를 켜고 끌 수 있어요. 그래도 오지 않으면 앱을 완전히 종료했다가 다시 열어 로그인 상태를 확인해 주세요.',
+  },
+  {
+    q: '위젯이 바로 바뀌지 않아요.',
+    a: '위젯은 운영체제가 갱신 시점을 정해서, 상대가 그림을 보내도 몇 초에서 몇 분 늦게 바뀔 수 있어요. 앱을 한 번 열면 최신 그림으로 갱신돼요.',
+  },
+  {
+    q: '연결을 끊고 싶어요.',
+    a: '설정에서 커플 연결을 해제할 수 있어요. 해제하면 두 사람이 함께 만든 데이터는 30일 보관한 뒤 삭제돼요.',
+  },
+  {
+    q: '계정을 지우고 싶어요.',
+    a: '설정의 회원 탈퇴에서 바로 지울 수 있어요. 자세한 방법은 계정 삭제 안내를 확인해 주세요.',
+    link: { href: '/delete-account/', label: '계정 삭제 안내' },
+  },
+  {
+    q: '로그인이 안 돼요.',
+    a: '인터넷 연결을 확인하고 앱을 최신 버전으로 업데이트해 주세요. 계속 안 되면 사용한 로그인 방법(카카오, 구글, 애플)과 기기 종류를 적어 문의해 주세요.',
+  },
+] as const;
+---
+
+<BaseLayout title="고객지원" description="알콩 이용 중 궁금한 점과 문의 방법을 안내해요.">
+  <div class="reading support">
+    <h1>고객지원</h1>
+    <p class="intro">궁금한 점이 있으면 먼저 아래 질문을 확인해 보세요.</p>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>
+            {f.a}
+            {'link' in f && (
+              <>
+                {' '}
+                <a href={f.link.href}>{f.link.label}</a>
+              </>
+            )}
+          </p>
+        </details>
+      ))}
+    </section>
+
+    <section aria-labelledby="contact-title" class="contact">
+      <h2 id="contact-title">문의하기</h2>
+      <p>
+        찾는 답이 없다면 이메일로 알려 주세요. 아래 내용을 함께 적어 주시면 빨리 도울 수 있어요.
+      </p>
+      <ul>
+        <li>사용 중인 기기와 운영체제 버전 (예: iPhone 15, iOS 19)</li>
+        <li>앱 버전 (설정 화면에서 확인)</li>
+        <li>어떤 화면에서 어떤 일이 있었는지, 가능하면 화면 캡처</li>
+      </ul>
+      <p class="mail">
+        {site.contactEmail ? (
+          <a class="button" href={`mailto:${site.contactEmail}`}>
+            {site.contactEmail}
+          </a>
+        ) : (
+          <span class="placeholder">{site.contactEmailPlaceholder}</span>
+        )}
+      </p>
+    </section>
+
+    <p class="links">
+      <a href="/privacy/">개인정보 처리방침</a> · <a href="/terms/">이용약관</a> ·
+      <a href="/delete-account/">계정 삭제 안내</a>
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: 44px;
+  }
+  .intro {
+    color: var(--ink-secondary);
+    margin-bottom: var(--space-xxl);
+  }
+  h2 {
+    font-size: 28px;
+    margin-bottom: var(--space-md);
+  }
+  details {
+    background: var(--surface);
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius-card);
+    margin-bottom: var(--space-sm);
+    padding: 0 var(--space-md);
+  }
+  summary {
+    cursor: pointer;
+    padding: var(--space-md) 0;
+    font-family: var(--font-hand);
+    font-size: 22px;
+    font-weight: 700;
+    list-style-position: inside;
+  }
+  details[open] summary {
+    border-bottom: 1px dashed var(--line-dashed);
+    margin-bottom: var(--space-sm);
+  }
+  details p {
+    margin: 0 0 var(--space-md);
+    color: var(--ink-secondary);
+  }
+  .contact {
+    margin-top: var(--space-xxxl);
+    padding: var(--space-xl);
+    background: var(--butter);
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius-card);
+  }
+  .contact ul {
+    margin: 0 0 var(--space-md);
+    padding-left: 20px;
+    color: var(--ink-secondary);
+  }
+  .mail {
+    margin: 0;
+  }
+  .placeholder {
+    display: inline-block;
+    padding: 2px var(--space-sm);
+    background: var(--highlight);
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius-button);
+  }
+  .links {
+    margin-top: var(--space-xxl);
+    color: var(--ink-tertiary);
+    font-size: 15px;
+  }
+</style>

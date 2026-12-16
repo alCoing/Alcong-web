@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# build
+dist/
+.astro/
+
+# env
+.env
+.env.*
+!.env.example
+
+# 라이선스를 확인하기 전까지 폰트 파일은 저장소에 올리지 않습니다 (앱과 같은 정책)
+public/fonts/*
+!public/fonts/.gitkeep
+
+# OS, editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

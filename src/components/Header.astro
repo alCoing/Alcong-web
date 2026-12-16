@@ -1,0 +1,77 @@
+---
+import { nav, site } from '@/config/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" href="/" aria-label={`${site.name} 홈`}>
+      <img src="/images/app-icon.png" alt="" width="36" height="36" />
+      <span>{site.name}</span>
+    </a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    border-bottom: var(--hairline) solid var(--line);
+    background: var(--surface-warm);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 68px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-hand);
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand img {
+    border-radius: 10px;
+    border: var(--hairline) solid var(--line);
+  }
+  ul {
+    display: flex;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  nav a {
+    display: inline-block;
+    padding: 6px var(--space-md);
+    font-family: var(--font-hand);
+    font-size: 20px;
+    color: var(--ink-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+  }
+  nav a:hover {
+    background: var(--primary-soft);
+    color: var(--ink);
+  }
+  nav a[aria-current='page'] {
+    background: var(--primary-light);
+    color: var(--ink);
+  }
+</style>

@@ -1,0 +1,35 @@
+---
+import { site } from '@/config/site';
+
+const stores = [
+  { key: 'ios', label: 'App Store', url: site.stores.ios },
+  { key: 'android', label: 'Google Play', url: site.stores.android },
+] as const;
+---
+
+<div class="stores">
+  {stores.map((s) =>
+    s.url ? (
+      <a class="button" href={s.url} rel="noopener">
+        {s.label}에서 받기
+      </a>
+    ) : (
+      <span class="button" aria-disabled="true" role="link">
+        {s.label} · 곧 만나요
+      </span>
+    ),
+  )}
+</div>
+
+<style>
+  .stores :global(.button) {
+    min-height: 48px;
+    padding: 0 var(--space-lg);
+    font-size: 18px;
+  }
+  .stores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+</style>

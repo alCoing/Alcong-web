@@ -1,0 +1,93 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** 자리표시자가 남은 초안이면 true. 안내 문구를 보이고 검색에서 뺍니다. 공개할 때 false로 */
+  draft?: boolean;
+  /** 마크다운 페이지에서는 frontmatter가 `frontmatter`로 들어옵니다 */
+  frontmatter?: { title: string; description?: string; draft?: boolean };
+}
+
+const props = Astro.props.frontmatter ?? Astro.props;
+const { title, description, draft = false } = props;
+---
+
+<BaseLayout title={title} description={description} noindex={draft}>
+  <article class="reading legal">
+    {draft && (
+      <p class="draft" role="note">
+        이 문서는 <strong>초안</strong>이에요. <code>[대괄호]</code> 값을 모두 채우고 법무 검토를
+        마친 뒤 <code>draft: false</code>로 바꿔 공개해 주세요.
+      </p>
+    )}
+    <h1>{title}</h1>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .legal h1 {
+    font-size: 40px;
+    margin-bottom: var(--space-lg);
+  }
+  .legal h2 {
+    font-size: 28px;
+    margin-top: var(--space-xxxl);
+    padding-bottom: var(--space-xs);
+    border-bottom: var(--hairline) solid var(--line);
+  }
+  .legal h3 {
+    font-size: 22px;
+    margin-top: var(--space-xl);
+  }
+  .legal p,
+  .legal li {
+    color: var(--ink);
+  }
+  .legal blockquote {
+    margin: var(--space-lg) 0;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--butter);
+    border: var(--hairline) dashed var(--line-dashed);
+    border-radius: var(--radius-card);
+    color: var(--ink-secondary);
+  }
+  .legal blockquote p {
+    margin: 0;
+  }
+  .legal table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-md) 0;
+    font-size: 15px;
+    display: block;
+    overflow-x: auto;
+  }
+  .legal th,
+  .legal td {
+    border: var(--hairline) solid var(--line);
+    padding: var(--space-xs) var(--space-sm);
+    text-align: left;
+    vertical-align: top;
+  }
+  .legal th {
+    background: var(--primary-soft);
+    font-weight: 700;
+  }
+  .legal code {
+    background: var(--butter);
+    padding: 0 6px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+  .legal .draft {
+    background: var(--highlight);
+    border: var(--hairline) solid var(--line);
+    border-radius: var(--radius-card);
+    padding: var(--space-sm) var(--space-md);
+    margin: 0 0 var(--space-xl);
+    font-size: 15px;
+  }
+</style>
