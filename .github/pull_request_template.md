@@ -26,7 +26,7 @@ Closes #
 
 - [ ] `npm run typecheck` · `npm run lint` · `npm run format:check` · `npm run build` 통과
 - [ ] 모바일(390px)과 데스크톱에서 확인
-- [ ] 색·크기·간격은 `src/styles/tokens.css` 토큰 사용 (앱 `src/theme`과 같은 값)
+- [ ] 색·크기·간격은 `tailwind.config.ts` 토큰 사용 (앱 `src/theme`과 같은 값)
 - [ ] 법적 문서를 바꿨다면 앱 쪽 설명과 서버 동작이 맞는지 확인
 
 ## 💬 리뷰 포인트

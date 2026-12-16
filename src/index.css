@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-body text-[17px] leading-[1.7] text-ink;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  img,
+  svg {
+    @apply block h-auto max-w-full;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-hand leading-tight text-ink;
+  }
+  a {
+    @apply text-primary underline decoration-[1.5px] underline-offset-[3px] hover:text-[#d63f77];
+  }
+  :focus-visible {
+    @apply rounded outline-2 outline-offset-[3px] outline-primary;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* 앱의 연필선 버튼 */
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-button border-hairline border-line bg-primary px-5 font-hand text-2xl font-bold text-white no-underline shadow-pencil transition hover:-translate-x-px hover:-translate-y-px hover:text-white hover:shadow-pencil-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#3a3631] motion-reduce:transition-none;
+  }
+  .btn[aria-disabled='true'] {
+    @apply pointer-events-none border-dashed border-disabled-line bg-disabled text-ink-muted shadow-none;
+  }
+  .container-page {
+    @apply mx-auto w-full max-w-page px-5;
+  }
+}
