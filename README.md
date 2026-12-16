@@ -7,13 +7,13 @@
 
 ## 페이지
 
-| 주소               | 내용                                           | 파일                          |
-| ------------------ | ---------------------------------------------- | ----------------------------- |
-| `/`                | 소개 (기능, 시작 방법, 스토어 버튼)            | `src/pages/index.astro`       |
-| `/privacy/`        | 개인정보 처리방침                              | `src/pages/privacy.md`        |
-| `/terms/`          | 이용약관                                       | `src/pages/terms.md`          |
-| `/support/`        | 고객지원 (FAQ, 문의)                           | `src/pages/support.astro`     |
-| `/delete-account/` | 계정 삭제 안내 (Google Play 데이터 삭제 URL용) | `src/pages/delete-account.md` |
+| 주소               | 내용                                           | 파일                            |
+| ------------------ | ---------------------------------------------- | ------------------------------- |
+| `/`                | 소개 (기능, 시작 방법, 스토어 버튼)            | `src/pages/Home.tsx`            |
+| `/privacy/`        | 개인정보 처리방침                              | `src/content/privacy.md`        |
+| `/terms/`          | 이용약관                                       | `src/content/terms.md`          |
+| `/support/`        | 고객지원 (FAQ, 문의)                           | `src/pages/Support.tsx`         |
+| `/delete-account/` | 계정 삭제 안내 (Google Play 데이터 삭제 URL용) | `src/content/delete-account.md` |
 
 스토어 등록에는 개인정보 처리방침 URL(Google Play, App Store), 지원 URL(App Store), 계정 삭제 URL(Google Play)이 필요해요. 위 주소를 그대로 쓰면 됩니다.
 
@@ -31,7 +31,7 @@ npm run dev        # http://localhost:4321
 | `npm run dev`                     | 개발 서버                  |
 | `npm run build`                   | 정적 사이트 생성 (`dist/`) |
 | `npm run preview`                 | 만든 사이트 미리보기       |
-| `npm run typecheck`               | Astro·TypeScript 검사      |
+| `npm run typecheck`               | TypeScript 검사            |
 | `npm run lint`                    | ESLint                     |
 | `npm run format` / `format:check` | Prettier                   |
 
@@ -54,20 +54,20 @@ Windows에서 "Application Control 정책이 파일을 막았다"는 오류가 �
 
 ## 공개 전에 채울 것
 
-법적 문서에 `[대괄호]`로 남긴 자리표시자가 있어요. 모두 채우고, 각 문서 머리말의 `draft: true`를 지우면 안내 문구와 검색 제외(`noindex`)가 사라집니다.
+법적 문서에 `[대괄호]`로 남긴 자리표시자가 있어요. 모두 채우고, `src/pages/Legal.tsx`의 `draft`를 `false`로 바꾸면 안내 문구와 검색 제외(`noindex`)가 사라집니다.
 
 - [ ] `src/config/site.ts`: 운영 주체, 문의 이메일, 개인정보 보호책임자, 시행일, 스토어 주소
 - [ ] `privacy.md`: 호스팅·파일 저장소 업체와 지역, 14세 미만 정책, 법령상 보관 항목, 안전성 조치
 - [ ] `terms.md`: 가입 연령, 홍보 목적 이용 여부, 관할 법원
 - [ ] `delete-account.md`: 문의 이메일, 처리 기한
 - [ ] 법무 검토 (이 초안은 법률 자문이 아니에요)
-- [ ] 배포 주소를 정하고 `SITE_URL` 환경변수와 `public/robots.txt`의 사이트맵 주소 바꾸기
+- [ ] 배포 주소를 정하고 `VITE_SITE_URL` 환경변수 넣기 (robots.txt·사이트맵은 빌드 때 자동 생성)
 
 수집 항목과 보유 기간은 앱 코드와 서버 스키마를 기준으로 썼어요. 앱이나 서버 동작이 바뀌면 문서도 같이 고쳐 주세요.
 
 ## 배포
 
-아직 정하지 않았어요. 정적 파일(`dist/`)이라 GitHub Pages, Cloudflare Pages, Vercel, Netlify 어디든 올릴 수 있어요. 배포 주소가 정해지면 `SITE_URL`을 넣어 빌드하세요 (사이트맵과 canonical 주소에 쓰여요).
+아직 정하지 않았어요. 정적 파일(`dist/`)이라 GitHub Pages, Cloudflare Pages, Vercel, Netlify 어디든 올릴 수 있어요. 배포 주소가 정해지면 `VITE_SITE_URL`을 넣어 빌드하세요 (사이트맵과 canonical 주소에 쓰여요).
 
 ## 작업 방식
 
