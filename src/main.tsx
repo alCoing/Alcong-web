@@ -1,5 +1,6 @@
 import { ViteReactSSG } from 'vite-react-ssg';
 
+import '@fontsource/nanum-pen-script';
 import './index.css';
 import { routes } from './routes';
 

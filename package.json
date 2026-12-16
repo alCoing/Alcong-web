@@ -17,6 +17,7 @@
     "rollup": "npm:@rollup/wasm-node@^4"
   },
   "dependencies": {
+    "@fontsource/nanum-pen-script": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",

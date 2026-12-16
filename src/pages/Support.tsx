@@ -36,13 +36,13 @@ export function Support() {
     <>
       <Seo title="고객지원" description="알콩 이용 중 궁금한 점과 문의 방법을 안내해요." />
       <div className="mx-auto max-w-reading px-5 pb-24 pt-10">
-        <h1 className="text-[44px]">고객지원</h1>
+        <h1 className="text-[54px]">고객지원</h1>
         <p className="mb-8 text-ink-secondary">
           궁금한 점이 있으면 먼저 아래 질문을 확인해 보세요.
         </p>
 
         <section aria-labelledby="faq-title">
-          <h2 id="faq-title" className="mb-4 text-[28px]">
+          <h2 id="faq-title" className="mb-4 text-[36px]">
             자주 묻는 질문
           </h2>
           {faqs.map((f) => (
@@ -50,7 +50,7 @@ export function Support() {
               key={f.q}
               className="group mb-3 rounded-card border-hairline border-line bg-surface px-4"
             >
-              <summary className="cursor-pointer list-inside py-4 font-hand text-[22px] font-bold group-open:mb-3 group-open:border-b group-open:border-dashed group-open:border-line-dashed">
+              <summary className="cursor-pointer list-inside py-4 font-hand text-[28px] font-bold group-open:mb-3 group-open:border-b group-open:border-dashed group-open:border-line-dashed">
                 {f.q}
               </summary>
               <p className="mb-4 mt-0 text-ink-secondary">
@@ -70,7 +70,7 @@ export function Support() {
           aria-labelledby="contact-title"
           className="mt-10 rounded-card border-hairline border-line bg-butter p-6"
         >
-          <h2 id="contact-title" className="mb-4 text-[28px]">
+          <h2 id="contact-title" className="mb-4 text-[36px]">
             문의하기
           </h2>
           <p>

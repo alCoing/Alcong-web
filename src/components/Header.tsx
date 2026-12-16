@@ -9,7 +9,7 @@ export function Header() {
         <Link
           to="/"
           aria-label={`${site.name} 홈`}
-          className="inline-flex items-center gap-2 font-hand text-[30px] font-bold text-ink no-underline hover:text-ink"
+          className="inline-flex items-center gap-2 font-hand text-[38px] font-bold text-ink no-underline hover:text-ink"
         >
           <img
             src="/images/app-icon.png"
@@ -28,7 +28,7 @@ export function Header() {
                   to={item.href}
                   end={item.href === '/'}
                   className={({ isActive }) =>
-                    `inline-block rounded-pill px-4 py-1.5 font-hand text-xl no-underline hover:bg-primary-soft hover:text-ink ${
+                    `inline-block rounded-pill px-4 py-1.5 font-hand text-2xl no-underline hover:bg-primary-soft hover:text-ink ${
                       isActive ? 'bg-primary-light text-ink' : 'text-ink-secondary'
                     }`
                   }
