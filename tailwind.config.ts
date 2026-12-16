@@ -43,7 +43,13 @@ export default {
       },
       fontFamily: {
         // 앱은 온글잎 박다현체 하나를 씁니다. 파일이 없으면 시스템 한글 글꼴로 보여요.
-        hand: ['OwnglyphPDH', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'sans-serif'],
+        hand: [
+          'Nanum Pen Script',
+          'Apple SD Gothic Neo',
+          'Malgun Gothic',
+          'Noto Sans KR',
+          'sans-serif',
+        ],
         body: [
           'system-ui',
           '-apple-system',

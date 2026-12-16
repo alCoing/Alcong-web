@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="border-t-hairline border-line bg-surface-warm py-8 text-[15px] text-ink-secondary">
       <div className="container-page flex flex-wrap items-start justify-between gap-6">
         <div>
-          <p className="m-0 font-hand text-[28px] font-bold text-ink">{site.name}</p>
+          <p className="m-0 font-hand text-[36px] font-bold text-ink">{site.name}</p>
           <p className="m-0">{site.tagline}</p>
         </div>
         <nav aria-label="약관 및 안내">

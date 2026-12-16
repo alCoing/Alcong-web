@@ -40,8 +40,8 @@ function LegalPage({ title, description, draft, markdown }: LegalProps) {
             검토를 마친 뒤 <code>draft</code>를 <code>false</code>로 바꿔 공개해 주세요.
           </p>
         )}
-        <h1 className="mb-5 text-[40px]">{title}</h1>
-        <div className="prose max-w-none prose-headings:font-hand prose-headings:text-ink prose-h2:mt-10 prose-h2:border-b-hairline prose-h2:border-line prose-h2:pb-2 prose-h2:text-[28px] prose-h3:mt-6 prose-h3:text-[22px] prose-p:text-ink prose-a:text-primary prose-strong:text-ink prose-code:rounded prose-code:bg-butter prose-code:px-1.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-li:text-ink prose-table:block prose-table:overflow-x-auto prose-table:text-[15px] prose-th:border-hairline prose-th:border-line prose-th:bg-primary-soft prose-th:px-3 prose-th:py-2 prose-th:text-left prose-td:border-hairline prose-td:border-line prose-td:px-3 prose-td:py-2">
+        <h1 className="mb-5 text-[50px]">{title}</h1>
+        <div className="prose max-w-none prose-headings:font-hand prose-headings:text-ink prose-h2:mt-10 prose-h2:border-b-hairline prose-h2:border-line prose-h2:pb-2 prose-h2:text-[36px] prose-h3:mt-6 prose-h3:text-[28px] prose-p:text-ink prose-a:text-primary prose-strong:text-ink prose-code:rounded prose-code:bg-butter prose-code:px-1.5 prose-code:font-normal prose-code:before:content-none prose-code:after:content-none prose-li:text-ink prose-table:block prose-table:overflow-x-auto prose-table:text-[15px] prose-th:border-hairline prose-th:border-line prose-th:bg-primary-soft prose-th:px-3 prose-th:py-2 prose-th:text-left prose-td:border-hairline prose-td:border-line prose-td:px-3 prose-td:py-2">
           <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ a: MarkdownLink }}>
             {markdown}
           </ReactMarkdown>

@@ -37,7 +37,7 @@
 @layer components {
   /* 앱의 연필선 버튼 */
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-button border-hairline border-line bg-primary px-5 font-hand text-lg font-bold text-white no-underline shadow-pencil transition hover:-translate-x-px hover:-translate-y-px hover:text-white hover:shadow-pencil-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#3a3631] motion-reduce:transition-none;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-button border-hairline border-line bg-primary px-5 font-hand text-2xl font-bold text-white no-underline shadow-pencil transition hover:-translate-x-px hover:-translate-y-px hover:text-white hover:shadow-pencil-lg active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0_#3a3631] motion-reduce:transition-none;
   }
   .btn[aria-disabled='true'] {
     @apply pointer-events-none border-dashed border-disabled-line bg-disabled text-ink-muted shadow-none;
